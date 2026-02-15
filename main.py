@@ -4,6 +4,7 @@ from pydantic import BaseModel
 import numpy as np
 import pickle
 import os
+import uvicorn
 
 from helper import (
     ROWS, COLS,
@@ -94,3 +95,7 @@ def get_move(req: MoveRequest) -> MoveResponse:
         return MoveResponse(column=col, winner=3, is_terminal=True, q_value=q_value, reward=total_reward, reward_type="draw")
 
     return MoveResponse(column=col, winner=0, is_terminal=False, q_value=q_value, reward=total_reward, reward_type="ongoing")
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("server:app", host="0.0.0.0", port=port)
